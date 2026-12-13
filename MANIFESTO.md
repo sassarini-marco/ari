@@ -50,3 +50,5 @@ So the rule stays simple:
 ## Where we are
 
 This is draft 0.1 and everything in it is open for discussion. Read the [specification](SPEC.md), look at the [JSON Schema](schema/ari.schema.json) and an [example manifest](examples/session-core.ari.yaml), or join in on [GitHub](https://github.com/sassarini-marco/ari).
+
+<p class="signature"><a href="https://github.com/sassarini-marco">Marco Sassarini</a><span>AI engineer, December 2026</span></p>

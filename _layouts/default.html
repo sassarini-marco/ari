@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | default: site.title }} | ARI{% endif %}</title>
+<meta name="author" content="Marco Sassarini">
 <meta name="description" content="{% if it %}Un piccolo file che permette agli agenti software di riusare quello che esiste già, invece di riscriverlo.{% else %}{{ site.description }}{% endif %}">{% if palt %}
 <link rel="alternate" hreflang="{% if it %}en{% else %}it{% endif %}" href="{{ palt | absolute_url }}">{% endif %}
 <style>
@@ -50,6 +51,9 @@ p { margin: 0 0 1.15rem; }
 .prose strong { color: var(--accent); font-weight: 600; }
 blockquote { margin: 1.75rem 0 2rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--accent); font-size: 1.3rem; line-height: 1.45; }
 blockquote p { margin: 0; }
+.signature { margin: 3.5rem 0 0; padding-top: 1.5rem; border-top: 1px solid var(--rule); font-size: 1.15rem; }
+.signature a { text-decoration: none; font-weight: 600; }
+.signature span { display: block; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
 .lang { display: flex; gap: 0.4rem; margin-left: 0.5rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
 header.site .lang a[aria-current] { color: var(--accent); }
 [hidden] { display: none !important; }
