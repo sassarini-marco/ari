@@ -12,15 +12,15 @@ AI agents have made building software cheap, not dependable. The parts that deci
 - **Fragmentation.** Every project regenerates the same critical functions. A shared capability vocabulary lets agents find what already exists, and a component that is attested, revocable and invariant-bound is cheaper to reuse than to rewrite.
 - **Waste.** A more capable model arrives every few weeks, and each one tempts teams to generate the same code again and prove it correct again. Every token has an energy and climate cost. With ARI a component is built and verified once, its evidence is shared, and every reuse verifies only the new code around it: the safe path is also the one that spends the least computation.
 
-Human-computer interaction made computers usable by people. ARI aims to make software dependable for agents to build on. The full rationale is in section 1 of `SPEC.md`.
+Human-computer interaction made computers usable by people. ARI aims to make software dependable for agents to build on. The full rationale is in section 1 of the [specification](SPEC.md).
 
 **Status:** draft 0.1, open for comments.
 
 ## Contents
 
-- `SPEC.md`: the specification.
-- `schema/ari.schema.json`: JSON Schema (draft 2020-12) for validating manifests.
-- `examples/session-core.ari.yaml`: an example for a fictional session component. Its digests and URIs are placeholders.
+- [Specification](SPEC.md) (`SPEC.md`).
+- [JSON Schema](schema/ari.schema.json) (`schema/ari.schema.json`, draft 2020-12) for validating manifests.
+- [Example manifest](examples/session-core.ari.yaml) (`examples/session-core.ari.yaml`) for a fictional session component. Its digests and URIs are placeholders.
 
 ## Validate a manifest
 
