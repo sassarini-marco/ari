@@ -49,4 +49,4 @@ Così la regola resta semplice:
 
 ## A che punto siamo
 
-Questa è la bozza 0.1 e tutto quello che contiene è aperto alla discussione. Leggi la [specifica](SPEC.md) (in inglese), guarda lo [schema JSON](schema/ari.schema.json) e un [manifest di esempio](examples/session-core.ari.yaml), oppure partecipa su [GitHub](https://github.com/sassarini-marco/ari).
+Questa è la bozza 0.1 e tutto quello che contiene è aperto alla discussione. Leggi la [specifica](SPEC.it.md), guarda lo [schema JSON](schema/ari.schema.json) e un [manifest di esempio](examples/session-core.ari.yaml), oppure partecipa su [GitHub](https://github.com/sassarini-marco/ari).

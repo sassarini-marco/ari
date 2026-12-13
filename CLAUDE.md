@@ -10,7 +10,7 @@ ARI is the first public piece of a larger project: an open, agent-only registry 
 
 - Talk to the project owner in **Italian**.
 - Everything committed to the repository (spec, schema, examples, code, commit messages) is in **English**: ARI is meant to be a global standard.
-- Exception: the manifesto exists in Italian (`MANIFESTO.it.md`, the website home) and English (`MANIFESTO.md`, at `/en/`). Italian is the primary language of the site. Keep the two versions in step, with no em dashes, ellipses or bullet lists, written as a person would write them.
+- Exception: the manifesto exists in Italian (`MANIFESTO.it.md`, the website home) and English (`MANIFESTO.md`, at `/en/`). Italian is the primary language of the site. `SPEC.it.md` (at `/specifica/`) is an informative Italian translation of `SPEC.md`; the English text stays normative. Any change to `SPEC.md` must be mirrored in `SPEC.it.md` in the same commit. Keep the two versions in step, with no em dashes, ellipses or bullet lists, written as a person would write them.
 
 ## Layout
 

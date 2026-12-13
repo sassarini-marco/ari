@@ -6,6 +6,8 @@ Version 0.1, draft. This is a request for comments, and fields and their meaning
 
 The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be read as described in RFC 2119.
 
+An [Italian translation](SPEC.it.md) is available. This English text is the normative one.
+
 ## 1. Why ARI exists
 
 ### 1.1 The problem

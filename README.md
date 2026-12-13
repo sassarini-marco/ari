@@ -16,7 +16,7 @@ Components that handle authentication, secrets, cryptography, payments or person
 
 ## What is here
 
-The [specification](SPEC.md) defines the format. [`schema/ari.schema.json`](schema/ari.schema.json) is the JSON Schema (draft 2020-12) that manifests are validated against, and [`examples/session-core.ari.yaml`](examples/session-core.ari.yaml) shows a fictional session component. Its digests and URIs are placeholders.
+The [specification](SPEC.md) defines the format, and an [Italian translation](SPEC.it.md) is available. [`schema/ari.schema.json`](schema/ari.schema.json) is the JSON Schema (draft 2020-12) that manifests are validated against, and [`examples/session-core.ari.yaml`](examples/session-core.ari.yaml) shows a fictional session component. Its digests and URIs are placeholders.
 
 To validate a manifest:
 
