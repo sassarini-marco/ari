@@ -18,6 +18,7 @@ Human-computer interaction made computers usable by people. ARI aims to make sof
 
 ## Contents
 
+- [Manifesto](MANIFESTO.md): why ARI exists, in plain words.
 - [Specification](SPEC.md) (`SPEC.md`).
 - [JSON Schema](schema/ari.schema.json) (`schema/ari.schema.json`, draft 2020-12) for validating manifests.
 - [Example manifest](examples/session-core.ari.yaml) (`examples/session-core.ari.yaml`) for a fictional session component. Its digests and URIs are placeholders.

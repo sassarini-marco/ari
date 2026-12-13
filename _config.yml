@@ -1,5 +1,6 @@
-title: ARI — Attested, Revocable, Invariant-bound
-description: An open manifest format that lets AI agents find, safely integrate and verify reusable software components instead of regenerating them.
+title: "ARI: Attested, Revocable, Invariant-bound"
+description: A small file that lets software agents reuse what already exists instead of writing it again.
 exclude:
   - CLAUDE.md
   - HANDOFF.md
+  - README.md
