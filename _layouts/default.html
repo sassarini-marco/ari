@@ -51,7 +51,9 @@ main strong { color: var(--accent); font-weight: 600; }
 blockquote { margin: 1.75rem 0 2rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--accent); font-size: 1.3rem; line-height: 1.45; }
 blockquote p { margin: 0; }
 .lang { display: flex; gap: 0.4rem; margin-left: 0.5rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
-.lang a[aria-current] { color: var(--accent); }
+header.site .lang a[aria-current] { color: var(--accent); }
+.note { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 0.85rem; color: var(--muted); margin: -1.5rem 0 2rem; }
+[hidden] { display: none !important; }
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--accent); }
 a:hover { text-decoration-thickness: 2px; }
@@ -75,22 +77,60 @@ footer.site p { margin: 0; }
 </style>
 </head>
 <body>
+{% assign base = '/' | relative_url %}{% if page.lang == "en" %}{% assign home = '/en/' | relative_url %}{% else %}{% assign home = base %}{% endif %}{% unless page.lang %}{% assign it = true %}{% endunless %}
 <div class="wrap">
 <header class="site">
 <nav>
-<a class="home" href="{{ '/' | relative_url }}">ARI</a>
-<a href="{{ '/SPEC.html' | relative_url }}"{% if page.url == '/SPEC.html' %} aria-current="page"{% endif %}>{% if it %}Specifica{% else %}Specification{% endif %}</a>
+<a class="home" id="home" href="{{ home }}">ARI</a>
+<a id="nav-spec" href="{{ '/SPEC.html' | relative_url }}"{% if page.url == '/SPEC.html' %} aria-current="page"{% endif %}>{% if it %}Specifica{% else %}Specification{% endif %}</a>
 <a href="{{ '/schema/ari.schema.json' | relative_url }}">Schema</a>
-<a href="https://github.com/sassarini-marco/ari">GitHub</a>{% if page.alt %}
-<span class="lang">{% if it %}<a href="{{ '/' | relative_url }}" aria-current="page" lang="it">IT</a><a href="{{ page.alt | relative_url }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ page.alt | relative_url }}" lang="it" hreflang="it">IT</a><a href="{{ page.url | relative_url }}" aria-current="page" lang="en">EN</a>{% endif %}</span>{% endif %}
+<a href="https://github.com/sassarini-marco/ari">GitHub</a>
+<span class="lang">{% if page.alt %}{% if page.lang == "it" %}<a href="{{ base }}" aria-current="page" lang="it">IT</a><a href="{{ page.alt | relative_url }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ page.alt | relative_url }}" lang="it" hreflang="it">IT</a><a href="{{ page.url | relative_url }}" aria-current="page" lang="en">EN</a>{% endif %}{% else %}<a href="{{ base }}" data-lang="it" lang="it" aria-current="true">IT</a><a href="{{ '/en/' | relative_url }}" data-lang="en" lang="en">EN</a>{% endif %}</span>
 </nav>
 </header>
 <main>
-{{ content }}
+{% unless page.lang %}<p class="note" id="only-en">La specifica è disponibile solo in inglese.</p>
+{% endunless %}{{ content }}
 </main>
 <footer class="site">
-<p>{% if it %}Bozza 0.1, aperta ai commenti.{% else %}Draft 0.1, open for comments.{% endif %}</p>
+<p id="foot">{% if it %}Bozza 0.1, aperta ai commenti.{% else %}Draft 0.1, open for comments.{% endif %}</p>
 </footer>
 </div>
+<script>
+(function () {
+  var KEY = "ari-lang";
+  var pageLang = "{{ page.lang }}";
+  function save(l) { try { localStorage.setItem(KEY, l); } catch (e) {} }
+  if (pageLang) { save(pageLang); return; }
+  var lang = "it";
+  try { if (localStorage.getItem(KEY) === "en") lang = "en"; } catch (e) {}
+  var text = {
+    it: { spec: "Specifica", foot: "Bozza 0.1, aperta ai commenti.", home: "{{ base }}" },
+    en: { spec: "Specification", foot: "Draft 0.1, open for comments.", home: "{{ '/en/' | relative_url }}" }
+  };
+  function apply(l) {
+    document.getElementById("home").href = text[l].home;
+    document.getElementById("nav-spec").textContent = text[l].spec;
+    document.getElementById("foot").textContent = text[l].foot;
+    var note = document.getElementById("only-en");
+    if (note) note.hidden = l !== "it";
+    var links = document.querySelectorAll("[data-lang]");
+    for (var i = 0; i < links.length; i++) {
+      if (links[i].getAttribute("data-lang") === l) links[i].setAttribute("aria-current", "true");
+      else links[i].removeAttribute("aria-current");
+    }
+  }
+  apply(lang);
+  var links = document.querySelectorAll("[data-lang]");
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener("click", function (e) {
+      e.preventDefault();
+      var l = this.getAttribute("data-lang");
+      save(l);
+      apply(l);
+    });
+  }
+})();
+</script>
 </body>
 </html>
