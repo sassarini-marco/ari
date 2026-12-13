@@ -7,15 +7,15 @@
 <meta name="description" content="{{ site.description }}">
 <style>
 :root {
-  --fg: #1c1c1a;
-  --muted: #6e6d68;
-  --bg: #fbfaf7;
-  --rule: #e4e2dc;
-  --code: #f1efe9;
+  color-scheme: dark;
+  --fg: #ebe8e1;
+  --muted: #9a958c;
+  --bg: #1f1e1c;
+  --rule: #363431;
+  --code: #2a2826;
+  --accent: #d97757;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --fg: #e6e4df; --muted: #9b9992; --bg: #151514; --rule: #2c2b29; --code: #1f1e1c; }
-}
+::selection { background: #d9775740; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -36,22 +36,23 @@ header.site { padding: 2rem 0 0; }
 header.site nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
 header.site a { color: var(--muted); text-decoration: none; }
 header.site a:hover, header.site a[aria-current] { color: var(--fg); }
-header.site .home { color: var(--fg); font-weight: 600; margin-right: auto; }
+header.site .home { color: var(--accent); font-weight: 600; margin-right: auto; }
 main { padding: 3.5rem 0 2rem; }
 h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
-h1 { font-size: 2.5rem; margin: 0 0 0.75rem; }
+h1 { font-size: 2.5rem; margin: 0 0 0.75rem; color: var(--accent); }
 h2 { font-size: 1.3rem; margin: 3rem 0 0.75rem; }
 h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
 p { margin: 0 0 1.15rem; }
 .lede { font-size: 1.3rem; line-height: 1.5; color: var(--muted); margin-bottom: 2.75rem; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); }
 a:hover { text-decoration-thickness: 2px; }
 strong { font-weight: 600; }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 code, pre { font-family: ui-monospace, "SF Mono", Consolas, monospace; font-size: 0.85em; }
-code { background: var(--code); padding: 0.1em 0.3em; border-radius: 3px; }
+code { background: var(--code); color: #e8b49e; padding: 0.1em 0.3em; border-radius: 3px; }
 pre { background: var(--code); padding: 1rem; overflow-x: auto; border-radius: 4px; line-height: 1.5; }
-pre code { background: none; padding: 0; }
+pre code { background: none; padding: 0; color: var(--fg); }
 ul, ol { padding-left: 1.4rem; margin: 0 0 1.15rem; }
 li { margin-bottom: 0.3rem; }
 table {

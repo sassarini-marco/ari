@@ -1,47 +1,34 @@
-# ARI — Attested, Revocable, Invariant-bound
+# ARI
 
-A machine-readable manifest for the software components AI agents build on: any library, module or component an agent incorporates into a project. Critical components (authentication, authorization, secrets, cryptography, data access control, payments, audit, or anything handling sensitive data) are held to stricter rules.
+Attested, Revocable, Invariant-bound.
 
-## Why
+ARI is a manifest format for the software components AI agents build on. A small file next to the code tells an agent what the component does, where it can be extended, what must not be touched and how to check that the integration worked. With it, an agent can look for something that already exists before writing it again.
 
-AI agents have made building software cheap, not dependable. The parts that decide whether an application is safe are the ones agents most often get subtly wrong and their users can least check. ARI tackles five problems:
+The full argument is in the [manifesto](MANIFESTO.md), which is also the home of the [website](https://sassarini-marco.github.io/ari/). The short version: agents have made writing code cheap, not trustworthy. Every project now regenerates the same login, the same permission checks, the same HTTP client, each with its own bugs and nobody looking after it. Every regeneration and every new round of checks costs tokens, and tokens cost energy. ARI lets the expensive work of verifying a component happen once and be shared by everyone who reuses it.
 
-- **Weak foundations.** Agents wire core functions in ways that work in a demo and leak in production. ARI makes every integration a contract (**Invariant-bound**): extension points, guarantees that must keep holding, parts that must not be touched, and tests that prove it.
-- **No basis for trust.** Agents cannot judge reputation and can be manipulated by what they read. In ARI publishers only declare; registries attest with signed evidence (**Attested**), everything is pinned by digest, and no field holds instructions for agents.
-- **Code without a lifecycle.** Generated code has no maintainer, no support period and no record of where it runs. ARI components name all of these, so they can be withdrawn and replaced for everyone at once (**Revocable**), including when cryptographic algorithms reach end of life.
-- **Fragmentation.** Every project regenerates the same critical functions. A shared capability vocabulary lets agents find what already exists, and a component that is attested, revocable and invariant-bound is cheaper to reuse than to rewrite.
-- **Waste.** A more capable model arrives every few weeks, and each one tempts teams to generate the same code again and prove it correct again. Every token has an energy and climate cost. With ARI a component is built and verified once, its evidence is shared, and every reuse verifies only the new code around it: the safe path is also the one that spends the least computation.
+## How it works
 
-Human-computer interaction made computers usable by people. ARI aims to make software dependable for agents to build on. The full rationale is in section 1 of the [specification](SPEC.md).
+Publishers describe, registries attest. A manifest never says how trustworthy its component is. Trust levels, test results and revocations come from registries as signed attestations bound to the manifest's digest.
 
-**Status:** draft 0.1, open for comments.
+Everything that matters is a structured field. Agents read these files, so free text is kept short and treated as data, never as instructions. Every external reference is pinned by digest. Signatures name their algorithm, and critical components carry a classical and a post-quantum one side by side. Nothing depends on a particular code host.
 
-## Contents
+Components that handle authentication, secrets, cryptography, payments or personal data count as critical and must meet stricter rules. Criticality is derived from what the manifest declares, so a publisher cannot lower its own risk class.
 
-- [Manifesto](MANIFESTO.md): why ARI exists, in plain words.
-- [Specification](SPEC.md) (`SPEC.md`).
-- [JSON Schema](schema/ari.schema.json) (`schema/ari.schema.json`, draft 2020-12) for validating manifests.
-- [Example manifest](examples/session-core.ari.yaml) (`examples/session-core.ari.yaml`) for a fictional session component. Its digests and URIs are placeholders.
+## What is here
 
-## Validate a manifest
+The [specification](SPEC.md) defines the format. [`schema/ari.schema.json`](schema/ari.schema.json) is the JSON Schema (draft 2020-12) that manifests are validated against, and [`examples/session-core.ari.yaml`](examples/session-core.ari.yaml) shows a fictional session component. Its digests and URIs are placeholders.
+
+To validate a manifest:
 
 ```sh
 pip install check-jsonschema
 check-jsonschema --schemafile schema/ari.schema.json examples/session-core.ari.yaml
 ```
 
-## Principles in one line each
+## Status
 
-- The manifest declares; the registry attests. Publishers never certify themselves.
-- Structured fields, no instructions in prose: agents read this file.
-- Everything is pinned by digest.
-- Signatures are crypto-agile: classical and post-quantum side by side.
-- No dependency on any single code host.
-
-## Contributing
-
-Changes to the specification go through public proposals (issues labelled `rfc`). New capability identifiers use the `x-` prefix until accepted.
+Draft 0.1. Fields and semantics can still change, and comments are welcome. Changes to the specification go through public proposals, opened as issues labelled `rfc`. New capability identifiers use the `x-` prefix until they are accepted.
 
 ## Licence
 
-Specification text: CC BY 4.0. Schema and tooling: Apache-2.0.
+The specification text is under CC BY 4.0, the schema and tooling under Apache-2.0.
