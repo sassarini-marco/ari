@@ -1,12 +1,84 @@
-<!doctype html>
-{% assign plang = page.lang %}{% assign palt = page.alt %}{% if page.url == "/SPEC.html" %}{% assign plang = "en" %}{% assign palt = "/specifica/" %}{% endif %}{% assign it = true %}{% if plang == "en" %}{% assign it = false %}{% endif %}<html lang="{{ plang | default: 'it' }}">
+{% assign plang = page.lang %}{% assign palt = page.alt %}{% assign ptitle = page.seo_title %}{% assign pdesc = page.description %}{% assign pkind = page.kind %}{% if page.url == "/SPEC.html" %}{% assign plang = "en" %}{% assign palt = "/specifica/" %}{% assign ptitle = "ARI 0.1 Specification: the manifest format for AI agents" %}{% assign pdesc = "ARI 0.1 specification: manifest fields, rules for critical components, invariants, registry attestations and post-quantum signatures." %}{% assign pkind = "spec" %}{% endif %}{% assign it = true %}{% if plang == "en" %}{% assign it = false %}{% endif %}{% if ptitle == nil %}{% assign ptitle = site.title %}{% endif %}{% if pdesc == nil %}{% assign pdesc = site.description %}{% endif %}{% assign canonical = page.url | absolute_url %}{% assign siteroot = '/' | absolute_url %}{% if it %}{% assign ogimg = '/assets/og-it.png' | absolute_url %}{% assign xdef = page.url %}{% else %}{% assign ogimg = '/assets/og-en.png' | absolute_url %}{% assign xdef = palt %}{% endif %}<!doctype html>
+<html lang="{{ plang | default: 'it' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | default: site.title }} | ARI{% endif %}</title>
+<title>{{ ptitle }}</title>
+<meta name="description" content="{{ pdesc | escape }}">
 <meta name="author" content="Marco Sassarini">
-<meta name="description" content="{% if it %}Un piccolo file che permette agli agenti software di riusare quello che esiste già, invece di riscriverlo.{% else %}{{ site.description }}{% endif %}">{% if palt %}
-<link rel="alternate" hreflang="{% if it %}en{% else %}it{% endif %}" href="{{ palt | absolute_url }}">{% endif %}
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="{{ canonical }}">
+{% if palt %}<link rel="alternate" hreflang="{{ plang }}" href="{{ canonical }}">
+<link rel="alternate" hreflang="{% if it %}en{% else %}it{% endif %}" href="{{ palt | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ xdef | absolute_url }}">
+{% endif %}<link rel="author" href="https://www.linkedin.com/in/marco-sassarini-95b342200">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="ARI">
+<meta property="og:title" content="{{ ptitle | escape }}">
+<meta property="og:description" content="{{ pdesc | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ ogimg }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARI: Attested, Revocable, Invariant-bound">
+<meta property="og:locale" content="{% if it %}it_IT{% else %}en_GB{% endif %}">
+<meta property="og:locale:alternate" content="{% if it %}en_GB{% else %}it_IT{% endif %}">
+<meta property="article:author" content="https://www.linkedin.com/in/marco-sassarini-95b342200">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="{{ site.time | date: '%Y-%m-%d' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ ptitle | escape }}">
+<meta name="twitter:description" content="{{ pdesc | escape }}">
+<meta name="twitter:image" content="{{ ogimg }}">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "{{ siteroot }}#author",
+      "name": "Marco Sassarini",
+      "jobTitle": "AI engineer",
+      "url": "https://www.linkedin.com/in/marco-sassarini-95b342200",
+      "sameAs": ["https://www.linkedin.com/in/marco-sassarini-95b342200", "https://github.com/sassarini-marco"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ siteroot }}#website",
+      "url": "{{ siteroot }}",
+      "name": "ARI",
+      "alternateName": "Attested, Revocable, Invariant-bound",
+      "inLanguage": ["it", "en"],
+      "publisher": { "@id": "{{ siteroot }}#author" }
+    },
+    {
+      "@type": "{% if pkind == 'spec' %}TechArticle{% else %}Article{% endif %}",
+      "@id": "{{ canonical }}#article",
+      "headline": {{ ptitle | jsonify }},
+      "description": {{ pdesc | jsonify }},
+      "inLanguage": "{{ plang | default: 'it' }}",
+      "url": "{{ canonical }}",
+      "mainEntityOfPage": "{{ canonical }}",
+      "image": "{{ ogimg }}",
+      "datePublished": "2026-12-13",
+      "dateModified": "{{ site.time | date: '%Y-%m-%d' }}",
+      "author": { "@id": "{{ siteroot }}#author" },
+      "publisher": { "@id": "{{ siteroot }}#author" },
+      "isPartOf": { "@id": "{{ siteroot }}#website" },{% if pkind == 'spec' %}
+      "version": "0.1",
+      "proficiencyLevel": "Expert",{% endif %}{% if palt %}
+      "{% if it %}translationOfWork{% else %}workTranslation{% endif %}": { "@id": "{{ palt | absolute_url }}#article" },{% endif %}
+      "about": [
+        { "@type": "Thing", "name": "{% if it %}Agenti AI per lo sviluppo software{% else %}AI coding agents{% endif %}" },
+        { "@type": "Thing", "name": "{% if it %}Sicurezza della supply chain del software{% else %}Software supply chain security{% endif %}" },
+        { "@type": "Thing", "name": "{% if it %}Riuso del software{% else %}Software reuse{% endif %}" }
+      ],
+      "keywords": "{% if it %}ARI, agenti AI, manifest, registry di componenti, riuso del software, supply chain del software, attestazioni, crittografia post-quantistica, green software, Cyber Resilience Act{% else %}ARI, AI agents, manifest, component registry, software reuse, software supply chain, attestations, post-quantum cryptography, green software, Cyber Resilience Act{% endif %}",
+      "license": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  ]
+}
+</script>
 <style>
 :root {
   color-scheme: dark;

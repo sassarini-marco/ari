@@ -1,5 +1,9 @@
 title: "ARI: Attested, Revocable, Invariant-bound"
-description: A small file that lets software agents reuse what already exists instead of writing it again.
+description: An open manifest format that lets AI agents find, integrate and verify existing software components instead of regenerating them.
+url: https://sassarini-marco.github.io
+baseurl: /ari
+plugins:
+  - jekyll-sitemap
 exclude:
   - CLAUDE.md
   - HANDOFF.md

@@ -1,4 +1,7 @@
 ---
+seo_title: "Specifica ARI 0.1: il formato di manifest per agenti AI"
+description: "Specifica ARI 0.1 in italiano: campi del manifest, regole per i componenti critici, invarianti, attestazioni dei registry e firme post-quantistiche."
+kind: spec
 title: Specifica
 lang: it
 permalink: /specifica/

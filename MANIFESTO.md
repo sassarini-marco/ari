@@ -1,4 +1,7 @@
 ---
+seo_title: "ARI: verified, reusable software components for AI agents"
+description: "ARI is an open manifest format that lets AI agents find, integrate and verify existing software components instead of regenerating them. Safer code, fewer tokens."
+kind: manifesto
 title: Manifesto
 lang: en
 permalink: /en/
@@ -51,4 +54,4 @@ So the rule stays simple:
 
 This is draft 0.1 and everything in it is open for discussion. Read the [specification](SPEC.md), look at the [JSON Schema](schema/ari.schema.json) and an [example manifest](examples/session-core.ari.yaml), or join in on [GitHub](https://github.com/sassarini-marco/ari).
 
-<p class="signature"><a href="https://github.com/sassarini-marco">Marco Sassarini</a><span>AI engineer, December 2026</span></p>
+<p class="signature"><a href="https://www.linkedin.com/in/marco-sassarini-95b342200" rel="author">Marco Sassarini</a><span>AI engineer, December 2026</span></p>

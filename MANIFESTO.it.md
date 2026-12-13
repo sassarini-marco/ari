@@ -1,4 +1,7 @@
 ---
+seo_title: "ARI: componenti software verificati e riusabili per agenti AI"
+description: "ARI è un formato aperto di manifest con cui gli agenti AI trovano, integrano e verificano componenti software esistenti invece di rigenerarli. Meno rischi, meno token."
+kind: manifesto
 title: Manifesto
 lang: it
 permalink: /
@@ -51,4 +54,4 @@ Così la regola resta semplice:
 
 Questa è la bozza 0.1 e tutto quello che contiene è aperto alla discussione. Leggi la [specifica](SPEC.it.md), guarda lo [schema JSON](schema/ari.schema.json) e un [manifest di esempio](examples/session-core.ari.yaml), oppure partecipa su [GitHub](https://github.com/sassarini-marco/ari).
 
-<p class="signature"><a href="https://github.com/sassarini-marco">Marco Sassarini</a><span>AI engineer, dicembre 2026</span></p>
+<p class="signature"><a href="https://www.linkedin.com/in/marco-sassarini-95b342200" rel="author">Marco Sassarini</a><span>AI engineer, dicembre 2026</span></p>
