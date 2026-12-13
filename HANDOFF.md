@@ -6,6 +6,8 @@ Handoff date: 13 December 2026. This file summarises a design conversation so wo
 
 AI agents have made building software cheap but not dependable. Everyone can now build everything in-house, which leads to fragile foundations, no basis for trust, code without maintainers, and massive duplication.
 
+It also leads to waste. More capable models are released every few weeks, and everyone is busy producing code and proving it correct, again and again, project by project. History teaches that abundance must stay proportionate to the resources behind it, and every token spent on large frontier models has a climate cost. ARI is also meant to put the token economy to good use: generate once, verify once, and produce things that can be reused.
+
 The project aims to fix this with three pieces:
 
 1. **ARI**, an open manifest format (this repository): components declare what they do, how they must be integrated and what must never be touched.
@@ -17,12 +19,19 @@ Target users: both non-technical makers building with agents (they get a locked,
 ## 2. Decisions taken
 
 ### Format
-- Name: **ARI — Attested, Revocable, Invariant-bound**. Each letter maps to a problem: trust, lifecycle, solidity. Reuse is the consequence, not the goal.
+- Name: **ARI — Attested, Revocable, Invariant-bound**. Each letter maps to a problem: trust, lifecycle, solidity. Reuse follows from the three properties; it is also an explicit aim for resource proportionality (see below), not a letter of the name.
 - Applies to **any** component. **Critical** components (auth, authz, secrets, crypto, payments, audit, data access control and encryption, or any component handling credentials, personal, financial, health or biometric data) face stricter rules. Criticality is **derived** by registries, never declared.
 - **Publishers declare, registries attest.** Trust levels, evidence, revocation and outcome statistics live in signed attestations bound to the manifest digest.
 - Every component has at least one invariant.
 - Hybrid signatures (classical + post-quantum) required for critical components; cryptographic inventory in every manifest. RSA is not broken today, but quantum-vulnerable public-key algorithms are scheduled for deprecation, so agility is mandatory.
 - Text fields are data only; no instructions for agents.
+
+### Resource proportionality
+- Waste is the fifth problem in SPEC 1.1: regenerating and re-verifying existing code in every project, with every new model, multiplies the energy and climate cost of tokens.
+- The answer is amortisation: the expensive work (analysis, adversarial testing, audit) is done once per manifest digest and shared through attestations; each reuse verifies only the new code around the component.
+- The point of use must stay cheap (SPEC principle 2.7): search before generate is a structured lookup on the capability vocabulary, not a long model conversation, and gates must not cost more than the generation they replace.
+- A verified component does not need re-verification when a newer model arrives; only the integration is checked.
+- No greenwashing: ARI does not certify environmental claims. Any registry estimate of computation or emissions avoided is registry data with a stated method (SPEC 1.5).
 
 ### Trust levels (registry side, not in the manifest)
 - **0**: published, signed, valid manifest.
@@ -72,6 +81,8 @@ Partial overlaps, none combining everything: Docker MCP Catalog (pinning, signin
 ## 5. Open questions
 
 From SPEC section 10: namespace verification (DNS only or also code-host identities); explicit non-capabilities; canonical JSON form; portable invariant checks across languages; signature policy per trust level and timing of post-quantum-only signatures.
+
+Resource proportionality: how to estimate computation avoided by a reuse credibly (the counterfactual generation is never observed); whether to report it at all, and how to avoid a rebound effect where cheaper components only lead to more generation elsewhere; the compute cost of level 2 adversarial testing versus the reuse it enables.
 
 Platform-level: who the first paying customers are (teams with agent-driven development or individual makers); which vertical or community to start in; legal liability for certified components; how outcome data is collected while respecting privacy.
 
