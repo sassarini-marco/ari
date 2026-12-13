@@ -47,7 +47,7 @@ p { margin: 0 0 1.15rem; }
 .name { font-size: 1.3rem; line-height: 1.4; margin: 0 0 0.6rem; letter-spacing: 0.01em; }
 .name b { color: var(--accent); font-weight: 600; }
 .lede { font-size: 1.15rem; line-height: 1.55; color: var(--muted); margin-bottom: 2.75rem; }
-main strong { color: var(--accent); font-weight: 600; }
+.prose strong { color: var(--accent); font-weight: 600; }
 blockquote { margin: 1.75rem 0 2rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--accent); font-size: 1.3rem; line-height: 1.45; }
 blockquote p { margin: 0; }
 .lang { display: flex; gap: 0.4rem; margin-left: 0.5rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
@@ -88,7 +88,7 @@ footer.site p { margin: 0; }
 <span class="lang">{% if page.alt %}{% if page.lang == "it" %}<a href="{{ base }}" aria-current="page" lang="it">IT</a><a href="{{ page.alt | relative_url }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ page.alt | relative_url }}" lang="it" hreflang="it">IT</a><a href="{{ page.url | relative_url }}" aria-current="page" lang="en">EN</a>{% endif %}{% else %}<a href="{{ base }}" data-lang="it" lang="it" aria-current="true">IT</a><a href="{{ '/en/' | relative_url }}" data-lang="en" lang="en">EN</a>{% endif %}</span>
 </nav>
 </header>
-<main>
+<main{% if page.lang %} class="prose"{% endif %}>
 {% unless page.lang %}<p class="note" id="only-en">La specifica è disponibile solo in inglese.</p>
 {% endunless %}{{ content }}
 </main>
