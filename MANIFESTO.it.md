@@ -47,12 +47,6 @@ Così la regola resta semplice:
 
 > Prima cerca, poi scrivi solo quello che manca davvero.
 
-## Cosa promettiamo
-
-Il formato, la consultazione del registry e i verdetti restano **liberi e aperti**, con log che chiunque può riprodurre. Chiunque può gestire un altro registry. Nessuno paga per un verdetto, solo per il lavoro che serve ad arrivarci, e **chi certifica resta separato da chi vende**. Quando ci sarà una comunità, le regole di certificazione passeranno a una fondazione neutrale. La licenza **non cambierà** dopo che qualcuno ci avrà costruito sopra.
-
-Non diremo di salvare il clima. Se un giorno pubblicheremo numeri sul calcolo risparmiato, pubblicheremo anche **come li abbiamo contati**.
-
 ## A che punto siamo
 
 Questa è la bozza 0.1 e tutto quello che contiene è aperto alla discussione. Leggi la [specifica](SPEC.md) (in inglese), guarda lo [schema JSON](schema/ari.schema.json) e un [manifest di esempio](examples/session-core.ari.yaml), oppure partecipa su [GitHub](https://github.com/sassarini-marco/ari).

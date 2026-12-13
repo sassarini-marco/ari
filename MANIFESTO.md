@@ -47,12 +47,6 @@ So the rule stays simple:
 
 > Look first, then write only what is really missing.
 
-## What we promise
-
-The format, reading the registry and the verdicts themselves stay **free and open**, with logs anyone can reproduce. Anyone can run another registry. Nobody pays for a verdict, only for the work of reaching one, and **the people who certify are kept apart from the people who sell**. Once there is a community around it, the certification rules move to a neutral foundation. The licence **will not change** after people depend on it.
-
-We will not claim to be saving the climate. If we ever publish figures on computation avoided, we will also publish **how we counted**.
-
 ## Where we are
 
 This is draft 0.1 and everything in it is open for discussion. Read the [specification](SPEC.md), look at the [JSON Schema](schema/ari.schema.json) and an [example manifest](examples/session-core.ari.yaml), or join in on [GitHub](https://github.com/sassarini-marco/ari).
