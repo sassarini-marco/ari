@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+{% assign it = false %}{% if page.lang == "it" %}{% assign it = true %}{% endif %}<html lang="{{ page.lang | default: 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.url == "/" %}{{ site.title }}{% else %}{{ page.title | default: site.title }} | ARI{% endif %}</title>
-<meta name="description" content="{{ site.description }}">
+<meta name="description" content="{% if it %}Un piccolo file che permette agli agenti software di riusare quello che esiste già, invece di riscriverlo.{% else %}{{ site.description }}{% endif %}">{% if page.alt %}
+<link rel="alternate" hreflang="{% if it %}en{% else %}it{% endif %}" href="{{ page.alt | absolute_url }}">{% endif %}
 <style>
 :root {
   color-scheme: dark;
@@ -43,7 +44,14 @@ h1 { font-size: 2.5rem; margin: 0 0 0.75rem; color: var(--accent); }
 h2 { font-size: 1.3rem; margin: 3rem 0 0.75rem; }
 h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
 p { margin: 0 0 1.15rem; }
-.lede { font-size: 1.3rem; line-height: 1.5; color: var(--muted); margin-bottom: 2.75rem; }
+.name { font-size: 1.3rem; line-height: 1.4; margin: 0 0 0.6rem; letter-spacing: 0.01em; }
+.name b { color: var(--accent); font-weight: 600; }
+.lede { font-size: 1.15rem; line-height: 1.55; color: var(--muted); margin-bottom: 2.75rem; }
+main strong { color: var(--accent); font-weight: 600; }
+blockquote { margin: 1.75rem 0 2rem; padding: 0.1rem 0 0.1rem 1.1rem; border-left: 2px solid var(--accent); font-size: 1.3rem; line-height: 1.45; }
+blockquote p { margin: 0; }
+.lang { display: flex; gap: 0.4rem; margin-left: 0.5rem; padding-left: 1.25rem; border-left: 1px solid var(--rule); }
+.lang a[aria-current] { color: var(--accent); }
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--accent); }
 a:hover { text-decoration-thickness: 2px; }
@@ -71,16 +79,17 @@ footer.site p { margin: 0; }
 <header class="site">
 <nav>
 <a class="home" href="{{ '/' | relative_url }}">ARI</a>
-<a href="{{ '/SPEC.html' | relative_url }}"{% if page.url == '/SPEC.html' %} aria-current="page"{% endif %}>Specification</a>
+<a href="{{ '/SPEC.html' | relative_url }}"{% if page.url == '/SPEC.html' %} aria-current="page"{% endif %}>{% if it %}Specifica{% else %}Specification{% endif %}</a>
 <a href="{{ '/schema/ari.schema.json' | relative_url }}">Schema</a>
-<a href="https://github.com/sassarini-marco/ari">GitHub</a>
+<a href="https://github.com/sassarini-marco/ari">GitHub</a>{% if page.alt %}
+<span class="lang">{% if it %}<a href="{{ '/' | relative_url }}" aria-current="page" lang="it">IT</a><a href="{{ page.alt | relative_url }}" lang="en" hreflang="en">EN</a>{% else %}<a href="{{ page.alt | relative_url }}" lang="it" hreflang="it">IT</a><a href="{{ page.url | relative_url }}" aria-current="page" lang="en">EN</a>{% endif %}</span>{% endif %}
 </nav>
 </header>
 <main>
 {{ content }}
 </main>
 <footer class="site">
-<p>Draft 0.1, open for comments.</p>
+<p>{% if it %}Bozza 0.1, aperta ai commenti.{% else %}Draft 0.1, open for comments.{% endif %}</p>
 </footer>
 </div>
 </body>

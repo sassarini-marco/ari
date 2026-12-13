@@ -4,7 +4,7 @@ Attested, Revocable, Invariant-bound.
 
 ARI is a manifest format for the software components AI agents build on. A small file next to the code tells an agent what the component does, where it can be extended, what must not be touched and how to check that the integration worked. With it, an agent can look for something that already exists before writing it again.
 
-The full argument is in the [manifesto](MANIFESTO.md), which is also the home of the [website](https://sassarini-marco.github.io/ari/). The short version: agents have made writing code cheap, not trustworthy. Every project now regenerates the same login, the same permission checks, the same HTTP client, each with its own bugs and nobody looking after it. Every regeneration and every new round of checks costs tokens, and tokens cost energy. ARI lets the expensive work of verifying a component happen once and be shared by everyone who reuses it.
+The full argument is in the [manifesto](MANIFESTO.md), also [in Italian](MANIFESTO.it.md), which is the home of the [website](https://sassarini-marco.github.io/ari/). The short version: agents have made writing code cheap, not trustworthy. Every project now regenerates the same login, the same permission checks, the same HTTP client, each with its own bugs and nobody looking after it. Every regeneration and every new round of checks costs tokens, and tokens cost energy. ARI lets the expensive work of verifying a component happen once and be shared by everyone who reuses it.
 
 ## How it works
 
